@@ -29,12 +29,12 @@ If the install from `environment.yml` fails, you can try installing manually wit
 Run `export FLASK_APP=flask_server.py;flask run` from the projects root. Head over to [localhost:5000](http://localhost:5000/) in your favorite browser. To start solving a game, click the on a `Analyze` link and then `Solve game for black/white`. GABOR performs binary game evaluation, so when solving for black, you are checking if the game is won for black or not (White wins or draw). To fully solve a game, you will need to try and solve for black as well as for white.
 
 ## Why Graph Based?
-GABOR transforms any board game into a graph. Each winpattern will be a vertex and each square will be a vertex. Squares that are part of a winpattern share an edge with that winpattern. When a player occupies a square, that square will be removed from the graph and any connected winpattern vertex will be colored in that players color. If the winpattern vertex was already in the players color and has no edges left, the player wins. If the winpattern was already colored in the opponents player color, the winpattern vertex is removed. Any square vertex left without edges as a result is removed.
+GABOR transforms any board game into a bipartite graph. Each winpattern will be a vertex and each square will be a vertex. Squares that are part of a winpattern share an edge with that winpattern. When a player occupies a square, that square will be removed from the graph and any connected winpattern vertex will be colored in that players color. If the winpattern vertex was already in the players color and has no edges left, the player wins. If the winpattern was already colored in the opponents player color, the winpattern vertex is removed. Any square vertex left without edges as a result is removed.
 
 That way of representing the board game has the following advantages:
 * Uninteresting squares (Ones that correspond to no more winpatterns) are automatically removed
 * Heuristic move sorting is very easy (prefer square verticies, that are connected to to many winpattern verticies of low degree)
-* We can exploit graph isomorphisms to avoid computing theoretically equivalent positions multiple times. GABOR uses Weisfeiler-Lehman based graph hashing for that. We can even recognize and exploit inter-game isomorphisms. There might be endgames in one game, that are isomorphic to endgames in another game.
+* We can exploit graph isomorphisms to avoid computing theoretically equivalent positions multiple times. GABOR uses Weisfeiler-Lehman based graph hashing for that. We can even recognize and exploit between-game isomorphisms. There might be endgames in one game, that are isomorphic to endgames in another game.
 * We can implement a general [threat-space search](https://www.researchgate.net/publication/2252447_Go-Moku_and_Threat-Space_Search) algorithm (Threats are square verticies that are neighbours to a winpattern vertex of degree 2)
 
 ## Algorithm
